@@ -1,0 +1,2 @@
+include README.md NOTICE
+recursive-include csrc *.cc *.cpp *.h *.inl LICENSE

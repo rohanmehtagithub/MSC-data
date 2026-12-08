@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=64", "pybind11>=2.10"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "caliper"
+version = "0.1.0"
+description = "Practical, mid-circuit post-selection in magic state cultivation"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "numpy",
+    "scipy",
+    "stim",
+    "pymatching",
+    "numba",
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.urls]
+Paper = "https://arxiv.org/abs/2610.06828"
+Repository = "https://github.com/rohanmehtagithub/MSC-data"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+packages = ["caliper", "caliper._reference"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

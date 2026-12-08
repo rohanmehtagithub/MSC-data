@@ -14,8 +14,9 @@ This repository accompanies the paper [The Practical Cost of Magic State Cultiva
     MSC-data/
     ├── data/
     ├── figures/
-    └── circuits/
-        └── escape sweep/
+    ├── circuits/
+    │   └── escape sweep/
+    └── caliper/
 
 The circuits for [color-to-grafted code cultivation](https://arxiv.org/abs/2409.17595), along with the fault distance 3 circuit from [fold-transversal cultivation](https://arxiv.org/abs/2509.05212), are respectively obtained from the respective [Zenodo](https://zenodo.org/records/13777072) and [GitHub](https://github.com/kaavyas99/MSC_foldedH) project repositories. We reconstructed the fault distance 5 fold-transversal cultivation circuit similarly.
 
@@ -28,4 +29,8 @@ An efficient and accurate method to perform sliding-scale, mid-circuit post-sele
   <img alt="Overview of Caliper" src="figures/2.png">
 </picture>
 
-_Coming soon._
+The folder `caliper/` is a Python package that computes the Caliper score of each shot of a [stim](https://github.com/quantumlib/Stim) circuit. To install it,
+
+    pip install ./caliper
+
+An example and the limitations are in [caliper/README.md](caliper/README.md).

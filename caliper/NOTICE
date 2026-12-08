@@ -1,0 +1,30 @@
+Caliper
+=======
+
+csrc/third_party/pymatching/ holds part of PyMatching 2.2.1
+(https://github.com/oscarhiggott/PyMatching, Apache License 2.0, see
+csrc/third_party/pymatching/LICENSE): the C++ sparse-blossom sources under
+src/pymatching, without the Python bindings, tests, diagrams and the unused
+headers.  Stage A of Caliper (caliper._prep) and the closed gap run on it.
+
+Modified files (each change is marked "CALIPER CHANGE" in the source):
+
+  sparse_blossom/flooder/detector_node.h
+  sparse_blossom/flooder/detector_node.cc
+  sparse_blossom/flooder/graph.h
+  sparse_blossom/flooder/graph.cc
+  sparse_blossom/flooder/graph_flooder.cc
+  sparse_blossom/tracker/radix_heap_queue.h
+
+Why: speed only.  Each detector node keeps a 64-bit mask of its neighbours
+that currently hold a region, and a weight-sorted neighbour table, so the
+flooder's neighbour scans visit only occupied neighbours; the radix-heap
+queue keeps a bitmask of its non-empty buckets.  Matchings, weights and the
+order of the matched edges are unchanged (checked against the unmodified
+solver on every shot of the test fixtures and, during development, on 10^7
+shots of the fd3 unitary circuit).  Nodes of degree above 64 use the
+upstream scans.
+
+csrc/third_party/stim_stub/stim.h is a small stand-in for stim.h, so that
+three PyMatching sources that parse Stim detector error models compile
+without Stim.  Caliper never calls those functions.
